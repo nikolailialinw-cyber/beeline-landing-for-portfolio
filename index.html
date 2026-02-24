@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>бизнес.репутация — управление отзывами и репутацией | билайн бизнес</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',sans-serif;font-size:16px;line-height:1.6;color:#222;background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    a{text-decoration:none;color:inherit}
+    ul{list-style:none}
+    img{max-width:100%;display:block}
+
+    :root{
+      --yellow:#FFD200;
+      --yellow-hover:#E6BF00;
+      --black:#000;
+      --dark:#222;
+      --gray:#888;
+      --light:#F5F5F5;
+      --white:#fff;
+      --r:14px;
+      --shadow:0 8px 24px rgba(0,0,0,0.05);
+      --shadow-hover:0 16px 40px rgba(0,0,0,0.12);
+      --t:.25s ease;
+    }
+
+    .container{max-width:1200px;margin:0 auto;padding:0 20px}
+    .section{padding:28px 0 56px 0}
+    .section-title{font-size:26px;font-weight:800;line-height:1.18;color:var(--dark);margin-bottom:12px}
+    .section-sub{font-size:16px;color:var(--gray);line-height:1.65;margin-bottom:40px;max-width:680px}
+
+    /* BUTTONS */
+    .btn-primary{display:inline-flex;align-items:center;justify-content:center;background:var(--yellow);color:var(--black);font-size:16px;font-weight:700;padding:15px 32px;border-radius:var(--r);border:none;cursor:pointer;transition:background var(--t),transform var(--t),box-shadow var(--t);font-family:'Inter',sans-serif;white-space:nowrap}
+    .btn-primary:hover{background:var(--yellow-hover);transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,210,0,.4)}
+    .btn-secondary{display:inline-flex;align-items:center;justify-content:center;background:transparent;color:var(--dark);font-size:15px;font-weight:600;padding:13px 28px;border-radius:var(--r);border:2px solid var(--dark);cursor:pointer;transition:background var(--t),color var(--t),border-color var(--t);font-family:'Inter',sans-serif;white-space:nowrap}
+    .btn-secondary:hover{background:var(--yellow);border-color:var(--yellow);color:var(--black)}
+    .btn-ghost{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:500;color:rgba(255,255,255,.7);border:none;background:none;cursor:pointer;transition:color var(--t);font-family:'Inter',sans-serif}
+    .btn-ghost:hover{color:#fff;text-decoration:underline}
+
+    /* BADGE */
+    .badge{display:inline-block;font-size:12px;font-weight:700;padding:4px 12px;border-radius:50px;background:var(--yellow);color:var(--black);letter-spacing:.02em}
+
+    /* FADE */
+    .fade-in{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+    .fade-in.visible{opacity:1;transform:none}
+
+    /* ===== HEADER ===== */
+    .header{position:sticky;top:0;z-index:200;background:var(--white);border-bottom:1px solid #EBEBEB}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+    .logo{font-size:17px;font-weight:800;color:var(--dark);display:flex;align-items:center;gap:3px;white-space:nowrap;flex-shrink:0}
+    .logo-dot{display:inline-block;width:8px;height:8px;background:var(--yellow);border-radius:50%;margin-left:3px}
+    .nav{display:flex;align-items:center;gap:28px}
+    .nav-links{display:flex;gap:24px}
+    .nav-links a{font-size:14px;font-weight:500;color:#555;transition:color var(--t)}
+    .nav-links a:hover{color:var(--dark)}
+    .header .btn-primary{padding:10px 22px;font-size:14px}
+    .burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;flex-shrink:0}
+    .burger span{display:block;width:24px;height:2px;background:var(--dark);border-radius:2px;transition:transform .3s,opacity .3s}
+    .burger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+    .burger.active span:nth-child(2){opacity:0}
+    .burger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+    /* ===== HERO (тёмно-синий) ===== */
+    .hero{background:linear-gradient(135deg,#080818 0%,#12103A 50%,#1E0E5A 100%);color:#fff;padding:40px 0 52px;overflow:hidden;position:relative}
+    .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 65% 55% at 75% 50%,rgba(100,60,255,.15) 0%,transparent 70%);pointer-events:none}
+    .hero-inner{display:flex;align-items:flex-start;gap:48px;position:relative;z-index:1}
+    .hero-content{flex:1 1 55%;min-width:0}
+    .hero-phone{font-size:13px;color:rgba(255,255,255,.45);margin-bottom:20px}
+    .hero h1{font-size:26px;font-weight:800;line-height:1.2;margin-bottom:12px;letter-spacing:-.3px}
+    .hero-h1-lines{font-size:16px;font-weight:600;color:#fff;line-height:1.65;margin-bottom:20px}
+    .hero-sub{font-size:16px;line-height:1.7;color:#B0B8D8;margin-bottom:10px}
+    .hero-price{font-size:18px;font-weight:700;color:var(--yellow);margin-bottom:28px}
+    .hero-actions{display:flex;flex-direction:column;gap:14px;align-items:flex-start;margin-bottom:32px}
+    .hero-visual-actions{display:none}
+    .hero-social{font-size:13px;color:rgba(255,255,255,.45);line-height:1.5}
+    .hero-social span{color:rgba(255,255,255,.7);font-weight:500}
+
+    /* hero visual */
+    .hero-visual{flex:0 0 45%;min-width:0;position:relative;display:none;flex-direction:column;align-items:flex-start;isolation:isolate}
+    .hero-label{display:inline-block;font-size:13px;font-weight:800;background:var(--yellow);color:#000;padding:6px 14px;border-radius:8px;margin-bottom:16px;letter-spacing:.02em}
+    .hero-glass{background:rgba(255,255,255,.05);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.1);border-radius:24px;overflow:hidden;aspect-ratio:16/9;position:relative;z-index:2;width:100%}
+    .hero-glass video{width:100%;height:100%;object-fit:cover;display:block}
+    .hero-phone-visual{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;font-weight:500;color:rgba(255,255,255,.75)}
+    .hero-phone-visual a{color:inherit;transition:color var(--t)}
+    .hero-phone-visual a:hover{color:#fff}
+    .hero-stripes{position:absolute;right:-30px;top:50%;transform:translateY(-50%) rotate(-12deg);display:flex;flex-direction:column;gap:8px;z-index:0;pointer-events:none}
+    .hero-stripes span{display:block;height:14px;border-radius:7px}
+    .hero-stripes span:nth-child(odd){background:var(--yellow);width:200px}
+    .hero-stripes span:nth-child(even){background:var(--black);width:170px}
+
+    /* ===== MODULES (белый) ===== */
+    .modules{background:var(--white)}
+    .modules-grid{display:grid;grid-template-columns:1fr;gap:20px}
+    .module-card{background:var(--light);border-radius:16px;padding:56px 32px;border:2px solid transparent;transition:border-color var(--t),transform var(--t),box-shadow var(--t);position:relative;overflow:hidden;background-size:cover;background-position:center}
+    .module-card::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,0.88);z-index:0}
+    .module-card>*{position:relative;z-index:1}
+    .module-card:hover{border-color:var(--yellow);transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+    .module-card-header{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+    .module-card-header h3{font-size:20px;font-weight:700;color:#111;margin-bottom:0;line-height:1.25}
+    .module-sub{font-size:14px;color:#444;margin-bottom:16px}
+    .module-list li{position:relative;padding-left:18px;font-size:15px;color:#333;margin-bottom:8px;line-height:1.55}
+    .module-list li::before{content:'';position:absolute;left:0;top:8px;width:7px;height:7px;background:var(--yellow);border-radius:50%}
+
+    /* ===== FUNCTIONS (светло-серый) ===== */
+    .functions{background:var(--light)}
+    .functions-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:40px}
+    .func-card{background:var(--white);border-radius:16px;padding:46px 28px;box-shadow:var(--shadow);border:2px solid transparent;transition:border-color var(--t),transform var(--t),box-shadow var(--t);position:relative;overflow:hidden}
+    .func-card:hover{border-color:var(--yellow);transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+    .func-num{position:absolute;bottom:-12px;right:2px;font-size:150px;font-weight:900;line-height:1;letter-spacing:-8px;color:transparent;background:repeating-linear-gradient(-52deg,#FFD200 0px,#FFD200 18px,#111 18px,#111 34px,#444 34px,#444 46px,#FFD200 46px,#FFD200 60px,#000 60px,#000 76px);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;opacity:.13;user-select:none;pointer-events:none;z-index:0;font-family:'Inter',sans-serif}
+    .func-card h3{font-size:17px;font-weight:700;color:var(--dark);margin-bottom:8px;position:relative;z-index:1}
+    .func-card p{font-size:14px;color:#555;line-height:1.6;position:relative;z-index:1}
+    .functions-cta{text-align:center;margin-top:64px;margin-bottom:-8px}
+
+    /* ===== ADVANTAGES (ЧЁРНЫЙ) ===== */
+    .advantages{background:#000}
+    .advantages .section-title{color:#fff}
+    .advantages .section-sub{color:rgba(255,255,255,.45)}
+    .advantages-grid{display:grid;grid-template-columns:1fr;gap:16px}
+    .adv-card{background:#111;border-radius:16px;padding:24px 28px;border:1px solid #2a2a2a;display:flex;flex-direction:row;align-items:flex-start;gap:20px;transition:border-color var(--t),transform var(--t),box-shadow var(--t)}
+    .adv-card:hover{border-color:var(--yellow);transform:translateY(-4px);box-shadow:0 16px 40px rgba(255,210,0,.1)}
+    .adv-icon{font-size:32px;flex-shrink:0;margin-top:2px;line-height:1}
+    .adv-card-body{flex:1}
+    .adv-card h3{font-size:16px;font-weight:700;color:#fff;margin-bottom:6px;line-height:1.3}
+    .adv-card p{font-size:14px;color:rgba(255,255,255,.5);line-height:1.6}
+    .advantages-cta{text-align:center;margin-top:36px}
+
+    /* ===== INTERFACE / КАРУСЕЛЬ (ТЁМНЫЙ) ===== */
+    .interface{background:#080818}
+    .interface .section-title{color:#fff}
+
+    .carousel{position:relative;max-width:940px;margin:0 auto}
+    .carousel-viewport{position:relative;overflow:hidden;border-radius:16px;cursor:grab;user-select:none}
+    .carousel-viewport:active{cursor:grabbing}
+    .carousel-track{display:flex;transition:transform .55s cubic-bezier(.4,0,.2,1);will-change:transform}
+    .carousel-slide{flex:0 0 100%;width:100%;min-width:0}
+    .carousel-slide img{width:100%;display:block;border-radius:12px;box-shadow:0 8px 40px rgba(0,0,0,.5)}
+    .carousel-arr{position:absolute;top:50%;transform:translateY(-50%);z-index:10;width:44px;height:44px;border:2px solid rgba(255,255,255,.3);border-radius:50%;background:rgba(0,0,0,.45);color:rgba(255,255,255,.75);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color var(--t),color var(--t),background var(--t);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:0}
+    .carousel-arr:hover{border-color:var(--yellow);color:var(--yellow);background:rgba(0,0,0,.65)}
+    .carousel-arr svg{width:18px;height:18px;flex-shrink:0}
+    .carousel-prev{left:14px}
+    .carousel-next{right:14px}
+    .carousel-caption{text-align:center;font-size:14px;color:rgba(255,255,255,.45);margin-top:16px;padding:0 12px;min-height:20px;transition:opacity .3s}
+    .carousel-dots{display:flex;justify-content:center;gap:10px;margin-top:20px}
+    .carousel-dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.18);border:none;cursor:pointer;transition:background var(--t),transform var(--t),width var(--t);padding:0}
+    .carousel-dot.active{background:var(--yellow);transform:scale(1.15);width:28px;border-radius:5px}
+
+    /* ===== RESULTS (белый) ===== */
+    .results{background:var(--white)}
+    .results-grid{display:grid;grid-template-columns:1fr;gap:20px;margin-bottom:40px}
+    .result-card{background:var(--light);border-radius:16px;padding:28px;border:1px solid #EEE;transition:border-color var(--t),box-shadow var(--t),transform var(--t)}
+    .result-card:hover{border-color:var(--yellow);box-shadow:var(--shadow-hover);transform:translateY(-4px)}
+    .result-logo-img{height:28px;width:auto;object-fit:contain;margin-bottom:12px}
+    .result-client{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+    .result-name{font-size:16px;font-weight:700;color:var(--dark)}
+    .result-industry{font-size:12px;color:var(--gray);font-weight:500}
+    .result-metrics{margin-bottom:14px}
+    .result-metric{display:flex;justify-content:space-between;align-items:baseline;padding:5px 0;border-bottom:1px solid #EBEBEB;gap:10px}
+    .result-metric:last-child{border-bottom:none}
+    .result-metric-label{font-size:13px;color:#555;flex:1}
+    .result-metric-val{font-size:15px;font-weight:800;color:var(--dark);white-space:nowrap}
+    .result-desc{font-size:13px;color:var(--gray);line-height:1.6}
+    .results-cta{text-align:center;margin-bottom:56px}
+
+    /* Marquee */
+    .marquee-wrap{overflow:hidden;padding:36px 0;border-top:1px solid #F0F0F0}
+    .marquee-track{display:flex;mask-image:linear-gradient(to right,transparent 0%,#000 8%,#000 92%,transparent 100%)}
+    .marquee-list{display:flex;align-items:center;gap:44px;padding-right:44px;flex-shrink:0;animation:mq 40s linear infinite}
+    .marquee-track:hover .marquee-list{animation-play-state:paused}
+    @keyframes mq{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+    .mq-logo{height:24px;width:auto;object-fit:contain;filter:grayscale(1) brightness(.45);opacity:.65;transition:filter var(--t),opacity var(--t)}
+    .mq-logo:hover{filter:none;opacity:1}
+    .mq-text{font-size:14px;font-weight:800;letter-spacing:-.2px;color:#666;opacity:.6;white-space:nowrap;transition:opacity var(--t)}
+    .mq-text:hover{opacity:1}
+
+    /* ===== FAQ (белый) ===== */
+    .faq{background:var(--white);padding-top:60px}
+    .faq-list{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;max-width:100%;align-items:start}
+    .faq-col{display:flex;flex-direction:column;gap:12px}
+    .faq-item{border:1px solid #EBEBEB;border-radius:16px;padding:0 20px;overflow:hidden}
+    .faq-q{display:flex;align-items:center;gap:14px;padding:18px 0;cursor:pointer;font-size:16px;font-weight:600;color:var(--dark);user-select:none}
+    .faq-icon{width:28px;height:28px;flex-shrink:0;border:2px solid var(--dark);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;transition:background var(--t),color var(--t),border-color var(--t);line-height:1}
+    .faq-item.open .faq-icon{background:var(--yellow);border-color:var(--yellow);color:#000}
+    .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s ease;padding:0}
+    .faq-item.open .faq-a{max-height:600px;padding-bottom:16px}
+    .faq-a p{font-size:15px;color:#555;line-height:1.7}
+    .faq-a ul{margin-top:8px;padding-left:0;list-style:none}
+    .faq-a ul li{font-size:14px;color:#555;margin-bottom:4px;line-height:1.6;padding-left:16px;position:relative}
+    .faq-a ul li::before{content:'—';position:absolute;left:0}
+
+    /* ===== HERO VISUAL SUB ===== */
+    .hero-visual-sub{font-size:13px;color:rgba(255,255,255,.5);line-height:1.55;margin-top:14px;margin-bottom:0;position:relative;z-index:3}
+
+    /* ===== SECTION-LEVEL SPACING OVERRIDES ===== */
+    .modules .section-sub{margin-bottom:24px}
+    .functions .section-sub{margin-bottom:24px}
+    .advantages .section-sub{margin-bottom:24px}
+    .results .section-sub{margin-bottom:24px}
+    .interface{padding-top:60px}
+    .interface .section-title{margin-bottom:24px}
+
+    /* ===== TARIFFS (ЖЁЛТЫЙ) ===== */
+    .tariffs{background:var(--yellow);padding-top:60px}
+    .tariffs .section-title{color:#000}
+    .tariffs .section-sub{color:rgba(0,0,0,.55);margin-bottom:24px}
+    .tariffs-grid{display:grid;grid-template-columns:1fr;gap:20px;margin-bottom:24px}
+    .tariff-card{background:#fff;border-radius:16px;padding:32px;border:2px solid transparent;transition:border-color var(--t),box-shadow var(--t),transform var(--t);display:flex;flex-direction:column}
+    .tariff-card:hover{border-color:#000;box-shadow:0 16px 40px rgba(0,0,0,.14);transform:translateY(-4px)}
+    .tariff-badge{margin-bottom:14px}
+    .tariff-badge .badge{background:#000;color:var(--yellow)}
+    .tariff-card h3{font-size:19px;font-weight:700;color:#000;margin-bottom:20px}
+    /* Список — две колонки, без буллитов */
+    .tariff-list{columns:2;column-gap:20px;flex:1;margin-bottom:16px}
+    .tariff-list li{font-size:14px;color:#333;margin-bottom:8px;line-height:1.55;break-inside:avoid;padding-left:0}
+    /* Описание стоимости под списком */
+    .tariff-price-note{font-size:13px;color:#666;line-height:1.55;margin-bottom:20px;padding-top:12px;border-top:1px solid #EEE}
+    .tariffs .btn-secondary{border-color:#000;color:#000;background:transparent}
+    .tariffs .btn-secondary:hover{background:#000;border-color:#000;color:var(--yellow)}
+    /* Приоритетная плашка «Подключить оба» */
+    .tariffs-bottom{background:#000;border-radius:20px;padding:36px 40px;margin-top:8px;display:flex;flex-direction:column;align-items:flex-start;gap:20px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+    .tariffs-bottom-text{flex:1}
+    .tariffs-bottom-title{font-size:22px;font-weight:800;color:#fff;margin-bottom:10px}
+    .tariffs-bottom-sub{font-size:16px;color:rgba(255,255,255,.65);line-height:1.7;max-width:520px}
+    .tariffs-bottom .btn-primary{background:var(--yellow);color:#000;font-size:17px;padding:17px 36px;flex-shrink:0}
+    .tariffs-bottom .btn-primary:hover{background:var(--yellow-hover);color:#000;box-shadow:0 8px 24px rgba(255,210,0,.35);transform:translateY(-2px)}
+
+    /* ===== CTA FORM (тёмно-синий) ===== */
+    .cta-final{background:#000;color:#fff;position:relative;overflow:hidden;padding-top:60px}
+    .cta-final::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 55% 70% at 85% 50%,rgba(100,60,255,.12) 0%,transparent 70%);pointer-events:none}
+    .cta-final::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--yellow);pointer-events:none}
+    .cta-final .section-title{color:#fff;font-size:26px}
+    .cta-sub{font-size:16px;color:#B0B8D8;margin-bottom:28px;line-height:1.65;max-width:600px}
+    .cta-form{display:flex;flex-direction:column;gap:12px;max-width:540px;position:relative;z-index:1}
+    .cta-form input{width:100%;padding:15px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.18);font-size:15px;font-family:'Inter',sans-serif;outline:none;background:rgba(255,255,255,.07);color:#fff;transition:border-color var(--t),background var(--t)}
+    .cta-form input::placeholder{color:rgba(255,255,255,.4)}
+    .cta-form input.optional{opacity:.65}
+    .cta-form input:focus{border-color:var(--yellow);background:rgba(255,255,255,.11)}
+    .cta-note{margin-top:14px;font-size:12px;color:rgba(255,255,255,.35);line-height:1.6;max-width:540px}
+
+    /* ===== PRODUCTS (белый) ===== */
+    .products{background:var(--white)}
+    .products-grid{display:grid;grid-template-columns:1fr;gap:16px}
+    .product-card{background:var(--light);border-radius:16px;padding:28px;border:2px solid transparent;transition:border-color var(--t),transform var(--t),box-shadow var(--t)}
+    .product-card:hover{border-color:var(--yellow);transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+    /* Иконка слева от заголовка */
+    .product-card-header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+    .product-icon{font-size:22px;flex-shrink:0;line-height:1}
+    .product-card h3{font-size:17px;font-weight:700;color:var(--dark);margin-bottom:0}
+    .product-card p{font-size:14px;color:#555;line-height:1.6;margin-bottom:14px}
+    .product-meta{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .product-price{font-size:15px;font-weight:700;color:var(--dark)}
+    .product-link{font-size:13px;font-weight:600;color:var(--gray);display:flex;align-items:center;gap:4px}
+
+    /* ===== ARTICLES (светло-серый) ===== */
+    .articles{background:var(--light)}
+    .articles-grid{display:grid;grid-template-columns:1fr;gap:16px}
+    .article-card{background:var(--white);border-radius:16px;border:2px solid transparent;transition:border-color var(--t),transform var(--t),box-shadow var(--t);cursor:pointer;display:flex;flex-direction:column;overflow:hidden}
+    .article-card:hover{border-color:var(--yellow);transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+    .article-img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;flex-shrink:0}
+    .article-body{padding:20px 24px;display:flex;flex-direction:column;gap:6px}
+    .article-card h3{font-size:16px;font-weight:700;color:var(--dark);line-height:1.4;margin:0}
+    .article-card p{font-size:13px;color:var(--gray);line-height:1.6;margin:0}
+
+    /* ===== FOOTER ===== */
+    .footer{background:#080818;color:#fff;padding:40px 0}
+    .footer-inner{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+    .footer .logo{color:#fff}
+    .footer-phone a{color:rgba(255,255,255,.55);font-size:14px;transition:color var(--t)}
+    .footer-phone a:hover{color:#fff}
+    .footer-copy{font-size:12px;color:rgba(255,255,255,.25)}
+
+    /* ===== DESKTOP ===== */
+    @media(min-width:768px){
+      .section{padding:36px 0 72px 0}
+      .section-title{font-size:38px;margin-bottom:14px}
+      .section-sub{font-size:17px;margin-bottom:52px}
+      .hero{padding:52px 0 68px}
+      .hero h1{font-size:40px;letter-spacing:-.8px}
+      .hero-h1-lines{font-size:20px}
+      .hero-sub{font-size:18px}
+      .hero-actions{flex-direction:row;align-items:flex-start;flex-wrap:wrap}
+      .hero-content .hero-actions .btn-ghost{display:none}
+      .hero-content .hero-social{display:none}
+      .hero-price{margin-bottom:20px}
+      .hero-visual{display:flex;padding-top:10px}
+      .hero-visual-ghost{display:inline-flex;position:relative;z-index:3;margin-top:8px}
+      .hero-visual-social{display:block;position:relative;z-index:3;margin-top:12px;font-size:13px;color:rgba(255,255,255,.45);line-height:1.5}
+      .modules-grid{grid-template-columns:1fr 1fr}
+      .functions-grid{grid-template-columns:1fr 1fr 1fr}
+      .advantages-grid{grid-template-columns:1fr 1fr}
+      .results-grid{grid-template-columns:1fr 1fr 1fr}
+      .tariffs-grid{grid-template-columns:1fr 1fr}
+      .tariffs-bottom{flex-direction:row;align-items:center;justify-content:space-between;gap:32px}
+      .cta-form{flex-direction:row;flex-wrap:wrap;max-width:700px}
+      .cta-form input{flex:1;min-width:200px}
+      .cta-form .btn-primary{width:auto;flex:0 0 auto}
+      .cta-final .section-title{font-size:38px}
+      .products-grid{grid-template-columns:1fr 1fr 1fr}
+      .articles-grid{grid-template-columns:1fr 1fr 1fr;gap:20px}
+      .article-card{flex-direction:column}
+      .article-img{width:100%;height:180px;aspect-ratio:unset;object-fit:cover}
+      .footer-inner{flex-direction:row;justify-content:space-between;text-align:left}
+    }
+
+    /* ===== MOBILE OVERRIDES ===== */
+    @media(max-width:767px){
+      .faq-list{grid-template-columns:1fr}
+    }
+
+    /* ===== MOBILE NAV ===== */
+    @media(max-width:767px){
+      .nav{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;padding:20px 20px 24px;border-bottom:1px solid #EEE;gap:18px;box-shadow:0 8px 24px rgba(0,0,0,.1);z-index:199}
+      .nav.open{display:flex}
+      .nav-links{flex-direction:column;gap:16px}
+      .nav-links a{font-size:16px}
+      .burger{display:flex}
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="container header-inner">
+    <a href="#" class="logo">билайн бизнес<span class="logo-dot"></span></a>
+    <nav class="nav" id="nav">
+      <ul class="nav-links">
+        <li><a href="#advantages" onclick="closeNav()">Преимущества</a></li>
+        <li><a href="#results" onclick="closeNav()">Результаты</a></li>
+        <li><a href="#tariffs" onclick="closeNav()">Тарифы</a></li>
+      </ul>
+      <a href="#connect" class="btn-primary" onclick="closeNav()">Подключить</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-content">
+      <p class="hero-phone">8 800 600 08 29</p>
+      <h1>Бизнес.Репутация: быстро реагируйте на вопросы клиентов в&nbsp;соцсетях и&nbsp;на&nbsp;онлайн-картах</h1>
+      <p class="hero-h1-lines">Все отзывы клиентов в одном окне<br>Без хаоса из 30+ сервисов</p>
+      <p class="hero-price">1 990 ₽ в месяц</p>
+      <div class="hero-actions">
+        <a href="#connect" class="btn-primary">Подключить бесплатно на 14 дней</a>
+        <button class="btn-ghost" onclick="document.getElementById('interface').scrollIntoView({behavior:'smooth'})">Посмотреть, как работает сервис →</button>
+      </div>
+      <p class="hero-social">Сервисом пользуются <span>Перекрёсток, АкБарсБанк, Райффайзен Банк</span> и другие</p>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-stripes">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="hero-glass">
+        <video autoplay loop muted playsinline preload="auto">
+          <source src="demo.mp4" type="video/mp4">
+        </video>
+      </div>
+      <p class="hero-visual-sub">Собираем комментарии клиентов с карт, соцсетей и мессенджеров в один понятный кабинет. Вы сразу видите, где назревает проблема, и успеваете ответить до того, как она превратится в репутационный пожар</p>
+      <p class="hero-visual-social">Сервисом пользуются <span style="color:rgba(255,255,255,.7);font-weight:500">Перекрёсток, АкБарсБанк, Райффайзен Банк</span> и другие</p>
+      <button class="btn-ghost hero-visual-ghost" onclick="document.getElementById('interface').scrollIntoView({behavior:'smooth'})">Посмотреть, как работает сервис →</button>
+    </div>
+  </div>
+</section>
+
+<!-- MODULES -->
+<section class="modules section fade-in">
+  <div class="container">
+    <h2 class="section-title">Два модуля, чтобы держать репутацию под контролем</h2>
+    <p class="section-sub">Выберите, с чем работать — только с картами, только с соцсетями или подключите оба модуля сразу.</p>
+    <div class="modules-grid">
+      <div class="module-card" style="background-image:url('Работа с картами.jpg')">
+        <div class="module-card-header">
+          <h3>Работа с картами</h3>
+        </div>
+        <p class="module-sub">Яндекс, Google, 2ГИС, навигаторы и голосовой поиск в одном месте</p>
+        <ul class="module-list">
+          <li>Управляйте карточками компании на всех площадках из одного кабинета</li>
+          <li>Обновляйте адреса, режимы работы и контакты один раз, без ручного обхода сервисов</li>
+          <li>Следите за рейтингом и отзывами, отвечайте на них прямо из интерфейса</li>
+          <li>Запускайте георекламу на основе данных по просмотрам, кликам и маршрутам</li>
+        </ul>
+      </div>
+      <div class="module-card" style="background-image:url('Работа с соцсетями.png')">
+        <div class="module-card-header">
+          <h3>Работа с соцсетями</h3>
+        </div>
+        <p class="module-sub">Обращения клиентов из соцсетей и мессенджеров в едином диалоге</p>
+        <ul class="module-list">
+          <li>Собирайте сообщения и комментарии из ВКонтакте, Telegram, WhatsApp, Одноклассников в один интерфейс</li>
+          <li>Отвечайте клиентам из единого окна, не переключаясь между вкладками</li>
+          <li>Настраивайте шаблоны и автоответы, чтобы быстрее закрывать типовые вопросы</li>
+          <li>Смотрите статистику активности — когда и где лучше общаться с аудиторией</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUNCTIONS -->
+<section class="functions section fade-in">
+  <div class="container">
+    <h2 class="section-title">Функции, из‑за которых клиенты будут выбирать вас</h2>
+    <p class="section-sub">Коротко о том, какие задачи сервис закрывает — от единой ленты отзывов до аналитики конкурентов.</p>
+    <div class="functions-grid">
+      <div class="func-card">
+        <span class="func-num" aria-hidden="true">1</span>
+        <h3>30+ сервисов в одном окне</h3>
+        <p>Все комментарии, оценки и сообщения собираются на одном экране. Ни один важный отзыв не теряется, даже если площадок десятки</p>
+      </div>
+      <div class="func-card">
+        <span class="func-num" aria-hidden="true">2</span>
+        <h3>Обновление данных сразу везде</h3>
+        <p>Изменили адрес, график или телефон? Обновите данные один раз — они автоматически разъедутся по картам и рекомендательным площадкам</p>
+      </div>
+      <div class="func-card">
+        <span class="func-num" aria-hidden="true">3</span>
+        <h3>Автоматизированная работа с&nbsp;отзывами</h3>
+        <p>Настройте шаблоны, автотеги и автоответы. Менеджер тратит меньше времени на рутину и больше — на сложные ситуации</p>
+      </div>
+      <div class="func-card">
+        <span class="func-num" aria-hidden="true">4</span>
+        <h3>Аналитика в реальном времени</h3>
+        <p>Данные по звонкам, маршрутам, кликам и отзывам. Находите точки роста и запускайте прицельную георекламу туда, где это даст максимум эффекта</p>
+      </div>
+      <div class="func-card">
+        <span class="func-num" aria-hidden="true">5</span>
+        <h3>Поиск и анализ конкурентов</h3>
+        <p>Узнайте свою позицию в рейтингах и сравните показатели с конкурентами. Видно, за счёт чего они выигрывают — и что мешает вам быть выше</p>
+      </div>
+      <div class="func-card">
+        <span class="func-num" aria-hidden="true">6</span>
+        <h3>Размещение на картах</h3>
+        <p>Быстро добавьте и подтвердите все филиалы компании. Клиенты без труда находят ближайшую точку, особенно в голосовом поиске</p>
+      </div>
+    </div>
+    <div class="functions-cta">
+      <a href="#connect" class="btn-primary">Подключить бесплатно на 14 дней</a>
+    </div>
+  </div>
+</section>
+
+<!-- ADVANTAGES -->
+<section class="advantages section fade-in" id="advantages">
+  <div class="container">
+    <h2 class="section-title">Преимущества бизнес.репутации для вашего бизнеса</h2>
+    <p class="section-sub">Что меняется после подключения сервиса — в рейтингах, деньгах и управлении.</p>
+    <div class="advantages-grid">
+      <div class="adv-card">
+        <span class="adv-icon">🏢</span>
+        <div class="adv-card-body">
+          <h3>Решение от одной компании</h3>
+          <p>билайн бизнес дает доступ к двум сервисам для работы с отзывами в интернете, чтобы вам не пришлось договариваться с разными поставщиками</p>
+        </div>
+      </div>
+      <div class="adv-card">
+        <span class="adv-icon">🌐</span>
+        <div class="adv-card-body">
+          <h3>Комплексное решение</h3>
+          <p>Вам не придется докупать оборудование или дополнительный софт, оба модуля работают через веб-страницу в браузере и доступны из любых точек, где есть интернет</p>
+        </div>
+      </div>
+      <div class="adv-card">
+        <span class="adv-icon">🎧</span>
+        <div class="adv-card-body">
+          <h3>Поддержка 24/7</h3>
+          <p>Служба поддержки может в любое время ответить на вопрос о работе сервиса, подключении новых соцсетей или адресов и поможет решить проблемы с настройкой</p>
+        </div>
+      </div>
+      <div class="adv-card">
+        <span class="adv-icon">📄</span>
+        <div class="adv-card-body">
+          <h3>Единый документооборот</h3>
+          <p>Документы для подключения обоих модулей будут доступны в одном окне. Вы сможете быстрее согласовать договор и подключить услуги</p>
+        </div>
+      </div>
+      <div class="adv-card">
+        <span class="adv-icon">📈</span>
+        <div class="adv-card-body">
+          <h3>Рост рейтинга</h3>
+          <p>Собирайте реальные отзывы, снижайте долю негатива и настраивайте рекламу на картах на основе данных о своих клиентах и клиентах конкурентов</p>
+        </div>
+      </div>
+      <div class="adv-card">
+        <span class="adv-icon">💡</span>
+        <div class="adv-card-body">
+          <h3>Рекомендации, а не просто цифры</h3>
+          <p>Данные сами по себе ничего не решают. Сервис анализирует показатели и сразу подсказывает, что именно нужно улучшить в вашем конкретном случае</p>
+        </div>
+      </div>
+      <div class="adv-card">
+        <span class="adv-icon">🔧</span>
+        <div class="adv-card-body">
+          <h3>Подключение модулей по отдельности</h3>
+          <p>Нужны только карты — берите только карты. Нужны только соцсети — берите только соцсети. Платите за то, что реально используете</p>
+        </div>
+      </div>
+      <div class="adv-card">
+        <span class="adv-icon">🔒</span>
+        <div class="adv-card-body">
+          <h3>Защита данных</h3>
+          <p>Сервис не хранит пароли от ваших аккаунтов. Данные передаются по защищённому SSL-соединению, взаимодействие с площадками — через официальный API</p>
+        </div>
+      </div>
+    </div>
+    <div class="advantages-cta"><a href="#connect" class="btn-primary">Подключить бесплатно на 14 дней</a></div>
+  </div>
+</section>
+
+<!-- INTERFACE (CAROUSEL) -->
+<section class="interface section fade-in" id="interface">
+  <div class="container">
+    <h2 class="section-title">Как выглядит сервис</h2>
+    <div class="carousel" id="carousel">
+      <div class="carousel-viewport" id="carouselViewport">
+        <button type="button" class="carousel-arr carousel-prev" id="carouselPrev" aria-label="Предыдущий слайд">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15,6 9,12 15,18"/></svg>
+        </button>
+        <div class="carousel-track" id="carouselTrack">
+          <div class="carousel-slide"><img src="img/dashboard.jpg" alt="Главный дашборд"></div>
+          <div class="carousel-slide"><img src="img/georeklama.png" alt="Настройка георекламы"></div>
+          <div class="carousel-slide"><img src="img/analytics.png" alt="Аналитика"></div>
+        </div>
+        <button type="button" class="carousel-arr carousel-next" id="carouselNext" aria-label="Следующий слайд">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,6 15,12 9,18"/></svg>
+        </button>
+      </div>
+      <p class="carousel-caption" id="carouselCaption">Главный дашборд: единая лента отзывов со всех источников</p>
+      <div class="carousel-dots">
+        <button type="button" class="carousel-dot active" data-i="0" aria-label="Слайд 1"></button>
+        <button type="button" class="carousel-dot" data-i="1" aria-label="Слайд 2"></button>
+        <button type="button" class="carousel-dot" data-i="2" aria-label="Слайд 3"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="results section fade-in" id="results">
+  <div class="container">
+    <h2 class="section-title">Результаты</h2>
+    <p class="section-sub">Реальные данные клиентов, которые уже используют сервис.</p>
+    <div class="results-grid">
+      <div class="result-card">
+        <img src="img/logos/perekrestok.png" alt="Перекрёсток" class="result-logo-img">
+        <div class="result-client"><span class="result-name">Сеть супермаркетов «Перекрёсток»</span><span class="result-industry">Ритейл</span></div>
+        <div class="result-metrics">
+          <div class="result-metric"><span class="result-metric-label">Конверсия в целевое действие</span><span class="result-metric-val">+34%</span></div>
+          <div class="result-metric"><span class="result-metric-label">Количество целевых действий</span><span class="result-metric-val">+41%</span></div>
+          <div class="result-metric"><span class="result-metric-label">Заполненность карточек</span><span class="result-metric-val">+89%</span></div>
+          <div class="result-metric"><span class="result-metric-label">Правильность данных</span><span class="result-metric-val">+97%</span></div>
+        </div>
+        <p class="result-desc">Привели к единому стандарту карточки всех магазинов сети на картах и рекомендательных сервисах. Выросла конверсия в целевые действия и практически исчезли ошибки в данных</p>
+      </div>
+      <div class="result-card">
+        <img src="img/logos/2tochki.png" alt="2 точки" class="result-logo-img">
+        <div class="result-client"><span class="result-name">Кальянная «2 точки»</span><span class="result-industry">Кейтеринг</span></div>
+        <div class="result-metrics">
+          <div class="result-metric"><span class="result-metric-label">Звонки и маршруты</span><span class="result-metric-val">×11</span></div>
+          <div class="result-metric"><span class="result-metric-label">Конверсия из показов</span><span class="result-metric-val">+185%</span></div>
+          <div class="result-metric"><span class="result-metric-label">Стоимость клиента</span><span class="result-metric-val">−37%</span></div>
+          <div class="result-metric"><span class="result-metric-label">Доля новых гостей с карт</span><span class="result-metric-val">+62%</span></div>
+        </div>
+        <p class="result-desc">После запуска георекламы на основе данных сервиса в 11 раз выросло количество звонков и маршрутов. Точный выбор зон снизил стоимость клиента и увеличил долю новых гостей</p>
+      </div>
+      <div class="result-card">
+        <img src="img/logos/akbars.png" alt="Ак Барс Банк" class="result-logo-img">
+        <div class="result-client"><span class="result-name">Ак Барс Банк</span><span class="result-industry">Финансы</span></div>
+        <div class="result-metrics">
+          <div class="result-metric"><span class="result-metric-label">Обнаружение филиалов</span><span class="result-metric-val">×6</span></div>
+          <div class="result-metric"><span class="result-metric-label">Проложенные маршруты</span><span class="result-metric-val">+320%</span></div>
+          <div class="result-metric"><span class="result-metric-label">Точность данных</span><span class="result-metric-val">+99%</span></div>
+          <div class="result-metric"><span class="result-metric-label">Отделения с рейтингом &gt;4,0</span><span class="result-metric-val">+54%</span></div>
+        </div>
+        <p class="result-desc">Банк привёл к стандарту все карточки филиалов и банкоматов, подключил геоаналитику. Обнаружение точек выросло в 6 раз, ошибки в адресах практически исчезли</p>
+      </div>
+    </div>
+    <div class="results-cta"><a href="#connect" class="btn-primary">Подключить сейчас</a></div>
+  </div>
+  <!-- Marquee -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <div class="marquee-list">
+        <img src="img/logos/raiffeisen.png" alt="Райффайзен" class="mq-logo">
+        <img src="img/logos/vtb.png" alt="ВТБ" class="mq-logo">
+        <img src="img/logos/x5.png" alt="X5 Group" class="mq-logo">
+        <img src="img/logos/tinkoff.png" alt="Тинькофф" class="mq-logo">
+        <img src="img/logos/sber.png" alt="Сбер" class="mq-logo">
+        <img src="img/logos/eldorado.png" alt="Эльдорадо" class="mq-logo">
+        <img src="img/logos/citilink.png" alt="Ситилинк" class="mq-logo">
+        <img src="img/logos/shokoladnica.png" alt="Шоколадница" class="mq-logo">
+        <img src="img/logos/cvetov.png" alt="Цветов.ру" class="mq-logo">
+        <img src="img/logos/bogolyubov.jpg" alt="Доктор Боголюбов" class="mq-logo">
+        <span class="mq-text">PANDA DIGITAL</span>
+        <span class="mq-text">Первый Визовый Центр</span>
+        <span class="mq-text">КОРД КЛИНИКА</span>
+      </div>
+      <div class="marquee-list" aria-hidden="true">
+        <img src="img/logos/raiffeisen.png" alt="" class="mq-logo">
+        <img src="img/logos/vtb.png" alt="" class="mq-logo">
+        <img src="img/logos/x5.png" alt="" class="mq-logo">
+        <img src="img/logos/tinkoff.png" alt="" class="mq-logo">
+        <img src="img/logos/sber.png" alt="" class="mq-logo">
+        <img src="img/logos/eldorado.png" alt="" class="mq-logo">
+        <img src="img/logos/citilink.png" alt="" class="mq-logo">
+        <img src="img/logos/shokoladnica.png" alt="" class="mq-logo">
+        <img src="img/logos/cvetov.png" alt="" class="mq-logo">
+        <img src="img/logos/bogolyubov.jpg" alt="" class="mq-logo">
+        <span class="mq-text">PANDA DIGITAL</span>
+        <span class="mq-text">Первый Визовый Центр</span>
+        <span class="mq-text">КОРД КЛИНИКА</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq section fade-in">
+  <div class="container">
+    <h2 class="section-title">Частые вопросы</h2>
+    <div class="faq-list">
+
+      <!-- Левая колонка: вопросы 1–4 -->
+      <div class="faq-col">
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-icon">+</span>
+            Что такое Бизнес.Репутация
+          </div>
+          <div class="faq-a">
+            <p>Бизнес.Репутация — набор инструментов для быстрого реагирования на отзывы и обращения клиентов в социальных сетях, онлайн-картах и сервисах для отзывов. Сервис состоит из двух модулей, каждый из которых подключается отдельно:</p>
+            <ul>
+              <li>для социальных сетей и мессенджеров;</li>
+              <li>для картографических сервисов.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-icon">+</span>
+            Чем Бизнес.Репутация отличается от сервисов мониторинга сайтов
+          </div>
+          <div class="faq-a">
+            <p>Модуль для соцсетей Бизнес.Репутации позволяет отвечать на запросы клиентов из единого окна: все новые сообщения и комментарии появляются в виде ленты. Сервисы мониторинга сайтов ориентированы только на поиск упоминаний бренда или компании, и для ответа нужно вручную переходить на страницу с сообщением или вопросом.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-icon">+</span>
+            Как протестировать сервис
+          </div>
+          <div class="faq-a">
+            <p>Промопериод есть только для модуля социальных сетей — протестировать сервис можно в течение 14 дней бесплатно. Тестовый период невозможен для модуля геосервисов, потому что подключение каждой новой точки на карте может занять несколько дней или недель.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-icon">+</span>
+            Сколько людей может пользоваться сервисом
+          </div>
+          <div class="faq-a">
+            <p>Модули Бизнес.Репутации подключаются к одному клиенту, но доступ к ним можно дать нескольким сотрудникам, количество которых зависит от выбранного тарифа.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Правая колонка: вопросы 5–7 -->
+      <div class="faq-col">
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-icon">+</span>
+            Кто может подключить услугу
+          </div>
+          <div class="faq-a">
+            <p>Бизнес.Репутация доступна только юридическим лицам или ИП, физические лица не могут подключить этот сервис.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-icon">+</span>
+            Какие сервисы поддерживает модуль для социальных сетей
+          </div>
+          <div class="faq-a">
+            <p>Бизнес.Репутация умеет работать со всеми популярными соцсетями и мессенджерами:</p>
+            <ul>
+              <li>Facebook;</li>
+              <li>Вконтакте;</li>
+              <li>Twitter;</li>
+              <li>Instagram;</li>
+              <li>Одноклассники;</li>
+              <li>YouTube;</li>
+              <li>боты в Telegram;</li>
+              <li>публичные аккаунты Viber;</li>
+              <li>боты в ICQ.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-icon">+</span>
+            Какие сервисы поддерживает модуль для картографических сервисов
+          </div>
+          <div class="faq-a">
+            <p>Бизнес.Репутация умеет синхронизировать данные и собирать отзывы из популярных баз данных и картографических сервисов:</p>
+            <ul>
+              <li>Google My Business;</li>
+              <li>Google.Карты;</li>
+              <li>Яндекс.Справочник;</li>
+              <li>Яндекс.Карты;</li>
+              <li>2ГИС;</li>
+              <li>Facebook;</li>
+              <li>HERE Maps;</li>
+              <li>OpenStreetMap;</li>
+              <li>Maps.me;</li>
+              <li>Tripadvisor;</li>
+              <li>Foursquare.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TARIFFS -->
+<section class="tariffs section fade-in" id="tariffs">
+  <div class="container">
+    <h2 class="section-title">Попробуйте бесплатно 14 дней</h2>
+    <p class="section-sub">Выберите нужный модуль или подключите оба — это выгоднее.</p>
+    <div class="tariffs-grid">
+      <div class="tariff-card">
+        <div class="tariff-badge"><span class="badge">Для офлайн-точек</span></div>
+        <h3>Карты и рекомендательные сервисы</h3>
+        <ul class="tariff-list">
+          <li>Размещение на картах (Яндекс, Google, 2GIS и&nbsp;др.)</li>
+          <li>Работа с оценками и отзывами</li>
+          <li>Конкурентный анализ</li>
+          <li>Увеличение рейтингов</li>
+          <li>Настройка георекламы</li>
+        </ul>
+        <p class="tariff-price-note">Стоимость зависит от количества локаций. Можно сэкономить, подключив сервис на год</p>
+        <a href="#connect" class="btn-secondary">Рассчитать стоимость</a>
+      </div>
+      <div class="tariff-card">
+        <div class="tariff-badge"><span class="badge">Для онлайн‑коммуникаций</span></div>
+        <h3>Социальные сети</h3>
+        <ul class="tariff-list">
+          <li>Обращения клиентов в едином окне</li>
+          <li>Отслеживание упоминаний и комментариев</li>
+          <li>Шаблоны и автоответы</li>
+          <li>Статистика активности</li>
+        </ul>
+        <p class="tariff-price-note">Стоимость зависит от количества сотрудников, аккаунтов компании, сообщений в месяц и интеграции через API</p>
+        <a href="#connect" class="btn-secondary">Рассчитать стоимость</a>
+      </div>
+    </div>
+    <div class="tariffs-bottom">
+      <div class="tariffs-bottom-text">
+        <p class="tariffs-bottom-title">Подключить оба модуля</p>
+        <p class="tariffs-bottom-sub">Это дешевле, чем по отдельности. Точную стоимость под ваши задачи рассчитает персональный менеджер</p>
+      </div>
+      <a href="#connect" class="btn-primary">Подключить оба модуля</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FORM -->
+<section class="cta-final section fade-in" id="connect">
+  <div class="container">
+    <h2 class="section-title">Хотите увидеть, как это работает на ваших данных?</h2>
+    <p class="cta-sub">Оставьте контакты — покажем, как сервис собирает отзывы и сообщения из карт, соцсетей и мессенджеров в один кабинет.</p>
+    <form class="cta-form" id="ctaForm" onsubmit="return handleSubmit(event)">
+      <input type="text" name="name" placeholder="Как к вам обращаться?" required>
+      <input type="tel" name="phone" placeholder="Телефон для связи" required>
+      <input type="email" name="email" placeholder="E-mail (необязательно)" class="optional">
+      <button type="submit" class="btn-primary">Получить консультацию</button>
+    </form>
+    <p class="cta-note">Менеджер свяжется в течение 30 минут в рабочее время, чтобы подобрать тариф и ответить на вопросы. Без спама.</p>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products section fade-in">
+  <div class="container">
+    <h2 class="section-title">Ещё продукты Билайн Бизнес</h2>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-card-header">
+          <span class="product-icon">📡</span>
+          <h3>Билайн.ПРОдвижение</h3>
+        </div>
+        <p>Таргетированная реклама и SMS‑рассылки для привлечения и удержания клиентов</p>
+        <div class="product-meta"><span class="product-price">от 0 ₽</span><span class="product-link">Подробнее →</span></div>
+      </div>
+      <div class="product-card">
+        <div class="product-card-header">
+          <span class="product-icon">☎️</span>
+          <h3>Облачная АТС</h3>
+        </div>
+        <p>Единый сервис для управления сотрудниками, сделками и базой клиентов</p>
+        <div class="product-meta"><span class="product-price">15 дней бесплатно</span><span class="product-link">Подробнее →</span></div>
+      </div>
+      <div class="product-card">
+        <div class="product-card-header">
+          <span class="product-icon">📞</span>
+          <h3>Номер 8 800</h3>
+        </div>
+        <p>Федеральный бесплатный номер для клиентов вашего бизнеса</p>
+        <div class="product-meta"><span class="product-price">от 450 ₽/мес.</span><span class="product-link">Подробнее →</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARTICLES -->
+<section class="articles section fade-in">
+  <div class="container">
+    <h2 class="section-title">Полезные статьи</h2>
+    <div class="articles-grid">
+      <div class="article-card">
+        <img src="1.png" alt="Как и где писать о своём заведении" class="article-img">
+        <div class="article-body">
+          <h3>Как и где писать о своём заведении, чтобы привлечь новых клиентов и не потерять старых</h3>
+          <p>Для владельцев кафе, ресторанов и кофеен, которые не хотят нанимать маркетолога или SMM</p>
+        </div>
+      </div>
+      <div class="article-card">
+        <img src="2.png" alt="Как собрать обратную связь" class="article-img">
+        <div class="article-body">
+          <h3>Как собрать обратную связь от клиентов — шесть работающих инструментов</h3>
+          <p>Без вложений или с небольшим бюджетом</p>
+        </div>
+      </div>
+      <div class="article-card">
+        <img src="3.png" alt="Как вернуть клиента на сайт" class="article-img">
+        <div class="article-body">
+          <h3>Как вернуть клиента на сайт — эффективные инструменты ретаргетинга</h3>
+          <p>Актуальные в 2024 году, без пересказа учебников по маркетингу</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <span class="logo">билайн бизнес<span class="logo-dot"></span></span>
+    <span class="footer-phone"><a href="tel:88006000829">8 800 600 08 29</a></span>
+    <span class="footer-copy">&copy; 2024 ПАО «ВымпелКом». Учебный проект.</span>
+  </div>
+</footer>
+
+<script>
+  // Burger
+  var burger=document.getElementById('burger'),nav=document.getElementById('nav');
+  burger.addEventListener('click',function(){nav.classList.toggle('open');burger.classList.toggle('active')});
+  function closeNav(){nav.classList.remove('open');burger.classList.remove('active')}
+
+  // Form
+  function handleSubmit(e){e.preventDefault();alert('Спасибо! Мы свяжемся с вами в ближайшее время.');e.target.reset();return false}
+
+  // Fade in
+  var obs=new IntersectionObserver(function(ee){ee.forEach(function(e){if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:.08});
+  document.querySelectorAll('.fade-in').forEach(function(el){obs.observe(el)});
+
+  // FAQ аккордеон
+  function toggleFaq(el){
+    var item=el.closest('.faq-item');
+    var icon=el.querySelector('.faq-icon');
+    var isOpen=item.classList.toggle('open');
+    icon.textContent=isOpen?'−':'+';
+  }
+
+  // ===== CAROUSEL =====
+  (function(){
+    var vp = document.getElementById('carouselViewport');
+    var track = document.getElementById('carouselTrack');
+    var dots = document.querySelectorAll('.carousel-dot');
+    var caption = document.getElementById('carouselCaption');
+    var idx = 0, total = 3, timer = null, touchX0 = 0, started = false;
+
+    var captions = [
+      'Главный дашборд: единая лента отзывов со всех источников',
+      'Настройка георекламы: выбор аудитории и зоны показа',
+      'Аналитика: динамика рейтинга, активность по карточкам, тепловые карты'
+    ];
+
+    function go(i) {
+      idx = ((i % total) + total) % total;
+      track.style.transform = 'translateX(-' + (idx * vp.offsetWidth) + 'px)';
+      dots.forEach(function(d, j){ d.classList.toggle('active', j === idx); });
+      if (caption) caption.textContent = captions[idx];
+    }
+
+    dots.forEach(function(d){
+      d.addEventListener('click', function(){
+        clearInterval(timer);
+        go(parseInt(this.dataset.i, 10));
+      });
+    });
+
+    document.getElementById('carouselPrev').addEventListener('click', function(){
+      clearInterval(timer); go(idx - 1);
+    });
+    document.getElementById('carouselNext').addEventListener('click', function(){
+      clearInterval(timer); go(idx + 1);
+    });
+
+    var step = 0;
+    function startAuto() {
+      if (started) return;
+      started = true;
+      timer = setInterval(function(){
+        step++;
+        go(step);
+        if (step >= total - 1) clearInterval(timer);
+      }, 2800);
+    }
+    var carouselObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { startAuto(); carouselObs.disconnect(); }
+      });
+    }, { threshold: 0.4 });
+    carouselObs.observe(vp);
+
+    vp.addEventListener('touchstart', function(e){ touchX0 = e.touches[0].clientX; }, {passive:true});
+    vp.addEventListener('touchend', function(e){
+      var dx = e.changedTouches[0].clientX - touchX0;
+      if (Math.abs(dx) > 40){ clearInterval(timer); go(idx + (dx < 0 ? 1 : -1)); }
+    }, {passive:true});
+
+    var mouseX0 = 0, dragging = false;
+    vp.addEventListener('mousedown', function(e){ mouseX0 = e.clientX; dragging = true; });
+    vp.addEventListener('mouseup', function(e){
+      if (!dragging) return; dragging = false;
+      var dx = e.clientX - mouseX0;
+      if (Math.abs(dx) > 40){ clearInterval(timer); go(idx + (dx < 0 ? 1 : -1)); }
+    });
+    vp.addEventListener('mouseleave', function(){ dragging = false; });
+
+    window.addEventListener('resize', function(){
+      track.style.transition = 'none';
+      track.style.transform = 'translateX(-' + (idx * vp.offsetWidth) + 'px)';
+      setTimeout(function(){ track.style.transition = ''; }, 50);
+    });
+  })();
+</script>
+</body>
+</html>
